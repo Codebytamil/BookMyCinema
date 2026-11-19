@@ -30,34 +30,30 @@ public class BookingService {
 
     @Transactional
     public Booking createBooking(BookingRequest request) {
-        User user = userRepository.findById(request.getUserId()).orElse(null);
-        Show show = showRepository.findById(request.getShowId()).orElse(null);
-
-        // Lock the seats while we check + book them
+        // 1. Lock the seat rows FIRST (prevents two people booking the same seat at once)
         List<Seat> seats = seatRepository.findSeatsForBooking(request.getSeatIds());
 
-        // Check if ANY of these seats are already booked
+        User user = userRepository.findById(request.getUserId())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        Show show = showRepository.findById(request.getShowId())
+                .orElseThrow(() -> new RuntimeException("Show not found"));
+
+        // 2. Check availability for THIS show only
+        List<Long> alreadyBooked = bookingSeatRepository.findBookedSeatIdsByShowId(show.getId());
         for (Seat seat : seats) {
-            if (seat.isBooked()) {
-                throw new RuntimeException("Seat " + seat.getSeatNumber() + " is already booked");
+            if (alreadyBooked.contains(seat.getId())) {
+                throw new RuntimeException("Seat " + seat.getSeatNumber() + " is already booked for this show");
             }
         }
 
-        // Mark all requested seats as booked
-        for (Seat seat : seats) {
-            seat.setBooked(true);
-            seatRepository.save(seat);
-        }
-
+        // 3. Create booking + seat links
         double totalAmount = show.getPrice() * seats.size();
         Booking booking = new Booking("CONFIRMED", totalAmount, LocalDateTime.now(), user, show);
         booking = bookingRepository.save(booking);
 
         for (Seat seat : seats) {
-            BookingSeat bookingSeat = new BookingSeat(booking, seat);
-            bookingSeatRepository.save(bookingSeat);
+            bookingSeatRepository.save(new BookingSeat(booking, seat));
         }
-
         return booking;
     }
 
