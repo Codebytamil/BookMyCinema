@@ -1,6 +1,6 @@
 package com.BookMyCinema.BookMyCinema.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.*;import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Email;
 
@@ -19,6 +19,7 @@ public class User {
     @Email(message = "Email must be valid")
     private String email;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @NotBlank(message = "Password is required")
     private String password;
     private String role; // "USER" or "ADMIN"
