@@ -29,4 +29,22 @@ public class BookingController {
     public Booking getBookingById(@PathVariable Long id) {
         return bookingService.getBookingById(id);
     }
+
+    // GET /api/bookings/user/5 -> booking history of user 5
+    @GetMapping("/user/{userId}")
+    public List<Booking> getUserBookings(@PathVariable Long userId) {
+        return bookingService.getBookingsForUser(userId);
+    }
+
+    // GET /api/bookings/5/seats -> seat numbers of booking 5
+    @GetMapping("/{id}/seats")
+    public List<String> getSeatNumbers(@PathVariable Long id) {
+        return bookingService.getSeatNumbersForBooking(id);
+    }
+
+    // PUT /api/bookings/5/cancel -> cancel booking 5
+    @PutMapping("/{id}/cancel")
+    public Booking cancelBooking(@PathVariable Long id) {
+        return bookingService.cancelBooking(id);
+    }
 }
