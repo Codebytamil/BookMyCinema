@@ -3,32 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BookMyCinema</title>
+<title>OnePeace</title>
 <style>
-:root{
-  --brand:#e11d48;--brand-d:#be123c;--ink:#0f172a;--ink2:#334155;--muted:#64748b;
-  --line:#e2e8f0;--bg:#f1f5f9;--card:#ffffff;--ok:#15803d;--ok-bg:#dcfce7;--err:#b91c1c;
-  --radius:14px;--shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.07);
-}
+:root{--brand:#e11d48;--brand-d:#be123c;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--card:#fff;--ok:#15803d;--ok-bg:#dcfce7;--no-bg:#fee2e2;--err:#b91c1c;--radius:14px;--shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.07)}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+body{font-family:"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
 button,input,form{font:inherit}
 button{cursor:pointer;border:0;background:none;color:inherit}
 :focus-visible{outline:3px solid #fda4af;outline-offset:2px}
 
 /* NAV */
 .nav{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.nav-in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
+.nav-in{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:14px}
 .brand{font-size:21px;font-weight:800;letter-spacing:-.3px;cursor:pointer}
-.brand b{color:var(--brand)}
+.brand b{color:#fb7185}
 .place{font-size:13px;color:#cbd5e1;background:rgba(255,255,255,.08);padding:6px 12px;border-radius:999px}
 .spacer{flex:1}
 .who{font-size:14px;color:#e2e8f0}
 .ghost{color:#fff;border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:8px;font-size:14px}
 .ghost:hover{background:rgba(255,255,255,.1)}
 
-main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:28px 24px 60px}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:28px 24px 60px}
 .view{display:none}
 .view.active{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -36,22 +32,23 @@ main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:28px 24px 60px}
 h1,h2,h3{letter-spacing:-.3px}
 .muted{color:var(--muted);font-size:13px}
 .meta{color:var(--muted);font-size:13px;margin-top:4px}
+.center{text-align:center}
 .empty{padding:40px;text-align:center;color:var(--muted);background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
 
 /* BUTTONS */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;transition:background .15s,transform .05s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;transition:background .15s}
 .btn:hover:not(:disabled){background:var(--brand-d)}
-.btn:active:not(:disabled){transform:scale(.98)}
 .btn:disabled{background:#cbd5e1;cursor:not-allowed}
 .btn.sm{padding:8px 14px;font-size:13px;border-radius:8px}
 .btn.block{width:100%}
 .btn.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.line:hover:not(:disabled){background:#f8fafc}
-.back{color:var(--ink2);font-size:14px;font-weight:600;margin-bottom:14px;display:inline-flex;gap:6px;align-items:center}
+.back{color:var(--ink2);font-size:14px;font-weight:600;margin-bottom:14px;display:inline-block}
 
 /* LOGIN */
-.login-wrap{min-height:70vh;display:flex;align-items:center;justify-content:center}
-.login{width:100%;max-width:400px;background:var(--card);border-radius:18px;padding:32px;box-shadow:var(--shadow)}
+.login-wrap{min-height:65vh;display:flex;align-items:center;justify-content:center}
+.login{width:100%;max-width:400px;padding:32px}
 .login h2{font-size:24px;margin-bottom:6px}
 .login>p{color:var(--muted);font-size:14px;margin-bottom:22px}
 label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:6px}
@@ -63,6 +60,7 @@ label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bott
 /* HOME */
 .home-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:14px}
 .home-top h1{font-size:26px}
+.tagline{color:var(--muted);font-size:14px;margin-top:4px}
 .search{padding:11px 14px;border:1px solid #cbd5e1;border-radius:10px;min-width:260px;font-size:15px;background:#fff}
 .chips{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 16px}
 .chip{flex-shrink:0;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink2)}
@@ -79,29 +77,28 @@ label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bott
 @keyframes sh{to{background-position:-200% 0}}
 
 /* MOVIE PAGE */
-.movie-head{display:flex;gap:26px;background:var(--card);border-radius:18px;padding:24px;box-shadow:var(--shadow);margin-bottom:22px;flex-wrap:wrap}
-.hero-poster{width:200px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:#e2e8f0}
+.movie-head{display:flex;gap:26px;padding:24px;margin-bottom:22px;flex-wrap:wrap}
+.hero{width:200px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:#e2e8f0}
 .movie-head h1{font-size:28px}
 .desc{margin-top:14px;color:var(--ink2);line-height:1.6;font-size:15px;max-width:620px}
 .section-t{font-size:15px;font-weight:700;margin:22px 0 10px;color:var(--ink2)}
-.theatre{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
+.theatre{padding:20px;margin-bottom:14px}
 .theatre h3{font-size:17px}
 .times{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.time{border:1.5px solid #16a34a;color:#15803d;padding:9px 14px;border-radius:10px;text-align:center;min-width:120px;transition:background .15s}
+.time{border:1.5px solid #16a34a;color:#15803d;padding:9px 14px;border-radius:10px;text-align:center;min-width:120px}
 .time:hover{background:#f0fdf4}
 .time b{display:block;font-size:15px}
 .time small{display:block;color:var(--muted);font-size:11px;margin-top:2px;font-weight:500}
 
-/* SEATS */
-.seat-grid{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
-.panel{background:var(--card);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
-.screen{width:78%;height:12px;margin:6px auto 4px;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(#cbd5e1,transparent)}
+/* SEATS (single column: map, then summary below) */
+.seat-panel{max-width:780px;margin:0 auto}
+.screen{width:70%;height:12px;margin:6px auto 4px;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(#cbd5e1,transparent)}
 .screen-txt{text-align:center;font-size:11px;letter-spacing:3px;color:var(--muted);margin-bottom:18px}
 .seats{overflow:auto;padding:4px 2px 10px}
 .row{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:7px;width:max-content;margin-inline:auto}
 .rl{width:18px;font-size:12px;font-weight:700;color:var(--muted);text-align:center}
-.seat{width:30px;height:28px;border-radius:7px 7px 10px 10px;border:1.5px solid #16a34a;background:#fff;color:#15803d;font-size:10px;font-weight:700;transition:transform .08s}
-.seat:hover:not(:disabled){transform:translateY(-1px);background:#f0fdf4}
+.seat{width:30px;height:28px;border-radius:7px 7px 10px 10px;border:1.5px solid #16a34a;background:#fff;color:#15803d;font-size:10px;font-weight:700}
+.seat:hover:not(:disabled){background:#f0fdf4}
 .seat.on{background:#16a34a;color:#fff}
 .seat.sold{background:#e2e8f0;border-color:#e2e8f0;color:#94a3b8;cursor:not-allowed}
 .legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
@@ -109,22 +106,30 @@ label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bott
 .legend i{width:13px;height:13px;border-radius:4px;border:1.5px solid #16a34a;background:#fff;display:inline-block}
 .legend i.on{background:#16a34a}
 .legend i.sold{background:#e2e8f0;border-color:#e2e8f0}
-.summary{position:sticky;top:86px}
-.summary h3{font-size:17px;margin-bottom:14px}
-.srow{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:10px 0;border-bottom:1px solid #f1f5f9}
-.srow span:first-child{color:var(--muted)}
-.total{font-size:20px;font-weight:800;margin:14px 0 18px}
+.bar{max-width:780px;margin:18px auto 0;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.bar-l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.bar-v{font-size:16px;font-weight:700;margin-top:4px;max-width:420px}
+.bar-v.total{font-size:22px;color:var(--ink)}
+.bar-group{display:flex;gap:30px;flex-wrap:wrap;flex:1}
+.hint{text-align:center;margin-top:12px}
 .loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:40px;color:var(--muted)}
 .spin{width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:rot .7s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
+
+/* MY BOOKINGS */
+.bk{display:flex;gap:18px;align-items:center;padding:16px;margin-bottom:14px;flex-wrap:wrap;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+.bk-poster{width:90px;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:#e2e8f0}
+.bk-info{flex:1;min-width:220px}
+.bk-info h3{font-size:17px;margin:6px 0 2px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.no{background:var(--no-bg);color:var(--err)}
 
 /* TICKET */
 .ticket{max-width:760px;margin:10px auto;background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 .tk-top{display:flex;gap:24px;padding:24px;flex-wrap:wrap}
 .tk-poster{width:160px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:#e2e8f0}
 .tk-main{flex:1;min-width:260px}
-.badge{display:inline-block;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;margin-bottom:10px}
-.badge.ok{background:var(--ok-bg);color:var(--ok)}
 .tk-main h2{font-size:24px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
 .grid2 small,.tk-bottom small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
@@ -137,15 +142,14 @@ label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bott
 
 /* TOASTS */
 .toasts{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:10px;z-index:99}
-.toast{background:var(--ink);color:#fff;padding:13px 16px;border-radius:10px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:340px;animation:fade .25s ease}
+.toast{background:var(--ink);color:#fff;padding:13px 16px;border-radius:10px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:340px}
 .toast.err{background:var(--err)}
 .toast.ok{background:var(--ok)}
 
-@media (max-width:860px){
-  .seat-grid{grid-template-columns:1fr}
-  .summary{position:static}
+@media (max-width:700px){
   .search{min-width:0;width:100%}
-  .hero-poster{width:150px}
+  .hero{width:150px}
+  .grid2{grid-template-columns:1fr}
 }
 @media print{
   .nav,.toasts,.tk-actions,.back{display:none!important}
@@ -161,6 +165,7 @@ label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bott
     <div class="brand" id="brand" role="button" tabindex="0">🎬 <b id="brand-name"></b></div>
     <span class="place">📍 Trichy</span>
     <span class="spacer"></span>
+    <button class="ghost" id="nav-bookings" hidden>My bookings</button>
     <span class="who" id="nav-user"></span>
     <button class="ghost" id="sign-out" hidden>Sign out</button>
   </div>
@@ -170,9 +175,9 @@ label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bott
 
   <section class="view active" id="login">
     <div class="login-wrap">
-      <form class="login" id="login-form" novalidate>
-        <h2>Welcome</h2>
-        <p>Sign in with your name and email to book tickets.</p>
+      <form class="login panel" id="login-form" novalidate>
+        <h2>Welcome to OnePeace</h2>
+        <p>A peaceful place to watch movies. Sign in to book your seats.</p>
         <div class="field">
           <label for="name">Full name</label>
           <input class="in" id="name" autocomplete="name" placeholder="e.g. Tamilarasan">
@@ -189,7 +194,10 @@ label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bott
 
   <section class="view" id="home">
     <div class="home-top">
-      <h1>Movies showing</h1>
+      <div>
+        <h1>Movies showing</h1>
+        <p class="tagline">OnePeace, Trichy</p>
+      </div>
       <input class="search" id="search" type="search" placeholder="Search movies">
     </div>
     <div class="chips" id="date-bar"></div>
@@ -198,7 +206,7 @@ label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bott
 
   <section class="view" id="movie">
     <button class="back" id="back-home">← All movies</button>
-    <div class="movie-head" id="movie-head"></div>
+    <div class="movie-head panel" id="movie-head"></div>
     <div class="section-t">Choose a date</div>
     <div class="chips" id="movie-dates"></div>
     <div class="section-t">Choose a showtime</div>
@@ -209,31 +217,45 @@ label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bott
     <button class="back" id="back-movie">← Back to showtimes</button>
     <h2 id="seat-title"></h2>
     <p class="muted" id="seat-sub" style="margin:4px 0 20px"></p>
-    <div class="seat-grid">
-      <div class="panel">
-        <div class="screen"></div>
-        <div class="screen-txt">ALL EYES THIS WAY</div>
-        <div class="seats"><div id="seat-map"></div></div>
-        <div class="legend">
-          <span><i></i>Available</span>
-          <span><i class="on"></i>Selected</span>
-          <span><i class="sold"></i>Sold</span>
+
+    <div class="panel seat-panel">
+      <div class="screen"></div>
+      <div class="screen-txt">ALL EYES THIS WAY</div>
+      <div class="seats"><div id="seat-map"></div></div>
+      <div class="legend">
+        <span><i></i>Available</span>
+        <span><i class="on"></i>Selected</span>
+        <span><i class="sold"></i>Sold</span>
+      </div>
+    </div>
+
+    <div class="panel bar">
+      <div class="bar-group">
+        <div>
+          <div class="bar-l">Selected seats</div>
+          <div class="bar-v" id="sum-seats">None yet</div>
+        </div>
+        <div>
+          <div class="bar-l">Tickets</div>
+          <div class="bar-v" id="sum-count">0</div>
+        </div>
+        <div>
+          <div class="bar-l">Total</div>
+          <div class="bar-v total" id="sum-total">₹0.00</div>
         </div>
       </div>
-      <aside class="panel summary">
-        <h3>Booking summary</h3>
-        <div class="srow"><span>Seats</span><span id="sum-seats">None yet</span></div>
-        <div class="srow"><span>Tickets</span><span id="sum-count">0</span></div>
-        <div class="srow"><span>Price</span><span id="sum-price"></span></div>
-        <div class="total">Total: <span id="sum-total">₹0.00</span></div>
-        <button class="btn block" id="book-btn" disabled>Confirm booking</button>
-        <p class="muted" style="margin-top:10px;text-align:center">Up to 10 seats per booking</p>
-      </aside>
+      <button class="btn" id="book-btn" disabled>Confirm booking</button>
     </div>
+    <p class="muted hint">Up to 10 seats per booking · <span id="sum-price"></span> per seat</p>
+  </section>
+
+  <section class="view" id="bookings">
+    <h1 style="margin-bottom:18px">My bookings</h1>
+    <div id="bookings-list"></div>
   </section>
 
   <section class="view" id="ticket">
-    <div class="ticket" id="ticket-card"></div>
+    <div class="ticket panel" id="ticket-card" style="padding:0"></div>
     <div class="tk-actions">
       <button class="btn line" onclick="window.print()">Print ticket</button>
       <button class="btn" id="again">Book more tickets</button>
@@ -245,21 +267,13 @@ label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bott
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script>
-const BRAND = "BookMyCinema";
+const BRAND = "OnePeace";
 const API = "https://bookmycinema-tpc6.onrender.com/api";
 const MAX_SEATS = 10;
 const FALLBACK = t => "https://placehold.co/400x600/e2e8f0/334155?text=" + encodeURIComponent(t);
 
-let user = null;
-let shows = [];
-let dates = [];
-let selectedDate = null;
-let movieId = null;
-let show = null;
-let seatCache = [];
-let bookedIds = new Set();
-let picked = [];
-let current = "login";
+let user = null, shows = [], dates = [], selectedDate = null, movieId = null, show = null;
+let seatCache = [], bookedIds = new Set(), picked = [], current = "login";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -305,6 +319,9 @@ function setBusy(btn, busy, label) {
 function showView(v) {
   current = v;
   document.querySelectorAll(".view").forEach(x => x.classList.toggle("active", x.id === v));
+  $("nav-bookings").hidden = !user;
+  $("sign-out").hidden = !user;
+  $("nav-user").textContent = user ? "Hi, " + user.name : "";
   window.scrollTo({ top: 0 });
 }
 
@@ -336,8 +353,6 @@ async function login(e) {
       body: JSON.stringify({ name, email, password: "temp1234", role: "USER" })
     });
     if (!user || !user.id) throw new Error("Sign-in failed. Please try again.");
-    $("nav-user").textContent = "Hi, " + user.name;
-    $("sign-out").hidden = false;
     await loadHome();
   } catch (err) {
     user = null;
@@ -351,8 +366,6 @@ function signOut() {
   user = null;
   picked = [];
   show = null;
-  $("nav-user").textContent = "";
-  $("sign-out").hidden = true;
   $("login-form").reset();
   $("login-err").textContent = "";
   showView("login");
@@ -409,7 +422,7 @@ function openMovie(id) {
 function renderMovie() {
   const m = shows.find(s => s.movie.id === movieId).movie;
   $("movie-head").innerHTML = `
-    ${posterOf(m, "hero-poster")}
+    ${posterOf(m, "hero")}
     <div>
       <h1>${esc(m.title)}</h1>
       <p class="meta">${esc(m.genre)} · ${esc(m.language)} · ${m.durationMinutes} min</p>
@@ -431,7 +444,7 @@ function renderMovie() {
   const groups = Object.values(theatres);
   $("theatre-list").innerHTML = groups.length
     ? groups.map(g => `
-        <section class="theatre">
+        <section class="theatre panel">
           <h3>${esc(g.t.name)}</h3>
           <p class="muted">${esc(g.t.location)}</p>
           <div class="times">
@@ -451,6 +464,7 @@ async function openSeats(id) {
   picked = [];
   $("seat-title").textContent = show.movie.title;
   $("seat-sub").textContent = `${show.screen.theatre.name} · ${show.screen.name} · ${fmtFull(show)}`;
+  $("sum-price").textContent = `₹${show.price}`;
   showView("seats");
   await loadSeats();
 }
@@ -499,7 +513,6 @@ function updateSummary() {
   const names = picked.slice().sort(sortSeats).map(x => x.seatNumber);
   $("sum-seats").textContent = n ? names.join(", ") : "None yet";
   $("sum-count").textContent = n;
-  $("sum-price").textContent = show ? `₹${show.price} × ${n}` : "";
   $("sum-total").textContent = `₹${(show ? n * show.price : 0).toFixed(2)}`;
   $("book-btn").disabled = n === 0;
 }
@@ -558,8 +571,58 @@ function showTicket(data, seatNames) {
   showView("ticket");
 }
 
+// MY BOOKINGS
+async function loadBookings() {
+  showView("bookings");
+  const box = $("bookings-list");
+  box.innerHTML = Array.from({ length: 3 }, () => '<div class="skel" style="height:130px;margin-bottom:14px"></div>').join("");
+  try {
+    const list = await api(`/bookings/user/${user.id}`);
+    if (!list.length) {
+      box.innerHTML = `<div class="empty">You have no bookings yet. Book your first show!</div>`;
+      return;
+    }
+    const seatLists = await Promise.all(list.map(b => api(`/bookings/${b.id}/seats`).catch(() => [])));
+    box.innerHTML = list.map((b, i) => {
+      const s = b.show;
+      const m = s.movie;
+      const cancelled = b.status === "CANCELLED";
+      const canCancel = !cancelled && new Date(s.showTime) > new Date();
+      return `
+        <article class="bk">
+          ${posterOf(m, "bk-poster")}
+          <div class="bk-info">
+            <span class="badge ${cancelled ? "no" : "ok"}">${cancelled ? "Cancelled" : "Confirmed"}</span>
+            <h3>${esc(m.title)}</h3>
+            <p class="meta">${esc(s.screen.theatre.name)} · ${esc(s.screen.name)} · ${esc(fmtFull(s))}</p>
+            <p class="meta">Seats: <b>${esc(seatLists[i].join(", ") || "—")}</b> · Booking #${b.id} · ₹${Number(b.totalAmount).toFixed(2)}</p>
+          </div>
+          ${canCancel ? `<button class="btn line sm" data-cancel="${b.id}">Cancel booking</button>` : ""}
+        </article>`;
+    }).join("");
+  } catch (err) {
+    box.innerHTML = `<div class="empty">${esc(err.message)}</div>`;
+  }
+}
+
+async function cancelBooking(id, btn) {
+  if (!confirm("Cancel this booking? Your seats will be released.")) return;
+  setBusy(btn, true, "Cancelling…");
+  try {
+    await api(`/bookings/${id}/cancel`, { method: "PUT" });
+    toast("Booking cancelled", "ok");
+    await loadBookings();
+  } catch (err) {
+    toast(err.message, "err");
+    setBusy(btn, false, "Cancel booking");
+  }
+}
+
 // EVENTS (one listener for the whole page)
 document.addEventListener("click", e => {
+  const cancel = e.target.closest("[data-cancel]");
+  if (cancel) { cancelBooking(+cancel.dataset.cancel, cancel); return; }
+
   const chip = e.target.closest("[data-date]");
   if (chip) { selectedDate = chip.dataset.date; rerender(); return; }
 
@@ -591,16 +654,17 @@ document.addEventListener("keydown", e => {
 });
 
 // INIT
-document.getElementById("brand-name").textContent = BRAND;
+$("brand-name").textContent = BRAND;
 document.title = BRAND;
 $("login-form").addEventListener("submit", login);
 $("brand").onclick = () => (user ? loadHome() : showView("login"));
+$("nav-bookings").onclick = loadBookings;
 $("sign-out").onclick = signOut;
 $("search").addEventListener("input", () => { if (current === "home") renderHome(); });
 $("back-home").onclick = () => { renderHome(); showView("home"); };
 $("back-movie").onclick = () => { renderMovie(); showView("movie"); };
 $("book-btn").onclick = book;
-$("again").onclick = () => { renderHome(); showView("home"); };
+$("again").onclick = () => loadHome();
 </script>
 
 </body>
