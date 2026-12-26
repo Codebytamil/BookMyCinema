@@ -376,7 +376,9 @@ async function loadHome() {
   showView("home");
   $("movie-grid").innerHTML = Array.from({ length: 6 }, () => '<div class="skel"></div>').join("");
   try {
-    shows = await api("/shows");
+const allShows = await api("/shows");
+const now = new Date();
+shows = allShows.filter(s => new Date(s.showTime) > now);
     dates = [...new Set(shows.map(dateKey))].sort();
     if (!dates.includes(selectedDate)) selectedDate = dates[0] || null;
     renderHome();
